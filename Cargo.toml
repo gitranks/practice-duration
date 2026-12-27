@@ -1,0 +1,18 @@
+[package]
+name = "practice-duration"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Reads and writes durations as people write them. A practice project of GitRanks."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/gitranks/practice-duration"
+publish = false
+
+[lib]
+name = "duration_text"
+path = "src/lib.rs"
+
+[[bin]]
+name = "practice-duration"
+path = "src/main.rs"
