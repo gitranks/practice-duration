@@ -33,6 +33,7 @@ assert_eq!(round_to(break_time, Duration::from_secs(900)), Duration::from_secs(6
 
 | Unit | Names |
 | --- | --- |
+| Milliseconds | `ms`, `millisecond`, `milliseconds` |
 | Seconds | `s`, `sec`, `second`, `seconds` |
 | Minutes | `m`, `min`, `minute`, `minutes` |
 | Hours | `h`, `hour`, `hours` |

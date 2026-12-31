@@ -30,14 +30,15 @@ impl fmt::Display for ParseError {
 
 impl std::error::Error for ParseError {}
 
-/// The seconds in a unit, by any of its names.
-fn seconds_in(unit: &str) -> Option<u64> {
+/// The milliseconds in a unit, by any of its names.
+fn millis_in(unit: &str) -> Option<u64> {
     match unit {
-        "s" | "sec" | "second" | "seconds" => Some(1),
-        "m" | "min" | "minute" | "minutes" => Some(60),
-        "h" | "hour" | "hours" => Some(60 * 60),
-        "d" | "day" | "days" => Some(24 * 60 * 60),
-        "w" | "week" | "weeks" => Some(7 * 24 * 60 * 60),
+        "ms" | "millisecond" | "milliseconds" => Some(1),
+        "s" | "sec" | "second" | "seconds" => Some(1000),
+        "m" | "min" | "minute" | "minutes" => Some(60 * 1000),
+        "h" | "hour" | "hours" => Some(60 * 60 * 1000),
+        "d" | "day" | "days" => Some(24 * 60 * 60 * 1000),
+        "w" | "week" | "weeks" => Some(7 * 24 * 60 * 60 * 1000),
         _ => None,
     }
 }
@@ -62,7 +63,7 @@ pub fn parse(text: &str) -> Result<Duration, ParseError> {
     }
 
     let mut rest = text;
-    let mut seconds = 0;
+    let mut millis = 0;
     while !rest.is_empty() {
         let (number, after) = split_where(rest, |c| !c.is_ascii_digit());
         if number.is_empty() {
@@ -72,11 +73,11 @@ pub fn parse(text: &str) -> Result<Duration, ParseError> {
         if unit.is_empty() {
             return Err(ParseError::NoUnit(number.to_string()));
         }
-        let size = seconds_in(unit).ok_or_else(|| ParseError::UnknownUnit(unit.to_string()))?;
-        seconds += number.parse::<u64>().unwrap() * size;
+        let size = millis_in(unit).ok_or_else(|| ParseError::UnknownUnit(unit.to_string()))?;
+        millis += number.parse::<u64>().unwrap() * size;
         rest = after.trim_start();
     }
-    Ok(Duration::from_secs(seconds))
+    Ok(Duration::from_millis(millis))
 }
 
 /// The text up to the first character that `ends` it, and the rest.

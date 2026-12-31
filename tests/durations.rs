@@ -22,6 +22,18 @@ fn reads_numbers_with_units() {
 }
 
 #[test]
+fn reads_milliseconds() {
+    for (text, expected) in [
+        ("1500ms", 1_500),
+        ("1s 250ms", 1_250),
+        ("1 millisecond", 1),
+        ("20 milliseconds", 20),
+    ] {
+        assert_eq!(parse(text), Ok(Duration::from_millis(expected)), "{text}");
+    }
+}
+
+#[test]
 fn reads_a_clock_time() {
     assert_eq!(parse("1:30:00"), Ok(seconds(5_400)));
     assert_eq!(parse("100:00:01"), Ok(seconds(360_001)));
